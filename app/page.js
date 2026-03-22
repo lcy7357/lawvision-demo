@@ -3,14 +3,27 @@
 import { useState } from "react";
 import Link from "next/link";
 import { presets, caseData } from "../lib/case-data";
+import { classifyUpload, summarizeUpload } from "../lib/upload-utils";
 
 export default function Home() {
   const [category, setCategory] = useState("조합분쟁");
   const [details, setDetails] = useState(presets[0].details);
+  const [uploads, setUploads] = useState([]);
 
   const applyPreset = (preset) => {
     setCategory(preset.category);
     setDetails(preset.details);
+  };
+
+  const handleFileChange = (event) => {
+    const files = Array.from(event.target.files || []).map((file) => ({
+      name: file.name,
+      kind: classifyUpload(file.name),
+      summary: summarizeUpload(file.name),
+    }));
+
+    setUploads(files);
+    window.localStorage.setItem("lawvision-demo-uploads", JSON.stringify(files));
   };
 
   return (
@@ -74,7 +87,24 @@ export default function Home() {
                 <textarea value={details} onChange={(e) => setDetails(e.target.value)} rows={10} className="w-full resize-none rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm leading-6 outline-none" />
                 <p className="microcopy mt-3">상황을 구체적으로 작성할수록 분석 결과가 더 정확해집니다.</p>
               </label>
-              <Link href="/dashboard" className="inline-flex w-full items-center justify-center rounded-2xl bg-[var(--brand)] px-6 py-3.5 text-base font-semibold text-white shadow-[0_14px_28px_rgba(16,40,69,0.22)]">
+                            <div className="rounded-[24px] border border-dashed border-slate-300 bg-slate-50 p-4">
+                <div className="mb-3 text-sm font-semibold text-slate-900">첨부자료 업로드</div>
+                <label className="flex cursor-pointer items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-4 text-sm font-medium text-slate-700 transition hover:border-slate-400">
+                  <input type="file" multiple className="hidden" onChange={handleFileChange} />
+                  PDF, 영상, 소견서 파일 선택
+                </label>
+                <p className="microcopy mt-3">파일을 넣으면 종류를 자동으로 구분해 대시보드 첨부자료 분석에 반영합니다.</p>
+                {uploads.length > 0 ? (
+                  <div className="mt-4 space-y-2">
+                    {uploads.map((file) => (
+                      <div key={file.name} className="rounded-2xl border border-slate-200 bg-white px-4 py-3">
+                        <div className="text-sm font-medium text-slate-900">{file.name}</div>
+                        <div className="microcopy mt-1">{file.kind}</div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div><Link href="/dashboard" className="inline-flex w-full items-center justify-center rounded-2xl bg-[var(--brand)] px-6 py-3.5 text-base font-semibold text-white shadow-[0_14px_28px_rgba(16,40,69,0.22)]">
                 대시보드 보기
               </Link>
               <p className="microcopy -mt-2">입력한 사건을 기준으로 핵심 쟁점과 대응 방향을 정리합니다.</p>
@@ -100,4 +130,7 @@ export default function Home() {
     </main>
   );
 }
+
+
+
 

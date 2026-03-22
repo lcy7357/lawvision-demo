@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { caseData } from "../../lib/case-data";
 
 const cards = [
@@ -20,7 +20,18 @@ const tabs = [
 export default function DashboardPage() {
   const [selectedCase, setSelectedCase] = useState("조합분쟁");
   const [tab, setTab] = useState("overview");
+  const [uploads, setUploads] = useState([]);
 
+  
+  useEffect(() => {
+    const raw = window.localStorage.getItem("lawvision-demo-uploads");
+    if (!raw) return;
+    try {
+      setUploads(JSON.parse(raw));
+    } catch {
+      setUploads([]);
+    }
+  }, []);
   const result = useMemo(() => {
     const base = caseData[selectedCase];
     return {
@@ -49,6 +60,10 @@ export default function DashboardPage() {
       ? "설명의무 위반 가능성, 자금 집행 적정성, 추가 분담금 근거 검토 필요"
       : result.lead;
 
+  
+  const sourceDocuments = uploads.length
+    ? uploads.map((file) => [file.name, `${file.kind} · ${file.summary}`])
+    : result.documents;
   const renderList = (items) => (
     <ul className="space-y-2 text-sm leading-6 text-slate-700">
       {items.map((item) => (
@@ -164,7 +179,7 @@ export default function DashboardPage() {
               <p className="microcopy mt-2">업로드된 자료에서 추출한 핵심 내용을 확인합니다.</p>
             </div>
             <div className="mt-6 grid gap-4">
-              {result.documents.map(([title, desc]) => (
+              {sourceDocuments.map(([title, desc]) => (
                 <div key={title} className="rounded-[22px] border border-slate-200 bg-white p-4">
                   <div className="text-sm font-semibold text-slate-950">{title}</div>
                   <div className="mt-2 text-sm leading-6 text-slate-700">{desc}</div>
@@ -240,3 +255,5 @@ export default function DashboardPage() {
     </main>
   );
 }
+
+
