@@ -3,10 +3,13 @@
 :root {
   --background: #eef2f7;
   --foreground: #142033;
-  --panel: rgba(255, 255, 255, 0.92);
-  --line: rgba(20, 32, 51, 0.1);
-  --brand: #183b67;
-  --brand-soft: #dce8f5;
+  --panel: rgba(255, 255, 255, 0.96);
+  --line: rgba(20, 32, 51, 0.08);
+  --brand: #102845;
+  --brand-soft: #e4edf7;
+  --brand-strong: #0b1d33;
+  --gold-soft: #e7d7b2;
+  --ink-soft: #5f6b7c;
 }
 
 * {
@@ -21,8 +24,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at top left, rgba(138, 164, 196, 0.18), transparent 28%),
-    linear-gradient(180deg, #f7f9fc 0%, var(--background) 52%, #e8edf4 100%);
+    radial-gradient(circle at top left, rgba(138, 164, 196, 0.08), transparent 22%),
+    linear-gradient(180deg, #f7f9fc 0%, var(--background) 48%, #e9eef5 100%);
   color: var(--foreground);
   font-family: "Pretendard", "Noto Sans KR", sans-serif;
 }
@@ -57,22 +60,39 @@ textarea {
 .document-paper::before {
   content: "";
   position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(20, 32, 51, 0.06);
-  border-radius: 20px;
+  inset: 18px;
+  border: 1px solid rgba(20, 32, 51, 0.05);
+  border-radius: 18px;
   pointer-events: none;
 }
 
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
-  box-shadow: 0 18px 45px rgba(20, 32, 51, 0.08);
+  box-shadow: 0 18px 42px rgba(20, 32, 51, 0.07);
   backdrop-filter: blur(12px);
+}
+
+.hero-shell {
+  background:
+    linear-gradient(135deg, rgba(231, 215, 178, 0.08), transparent 28%),
+    linear-gradient(135deg, var(--brand-strong) 0%, var(--brand) 62%, #173b64 100%);
+  box-shadow: 0 24px 56px rgba(16, 40, 69, 0.16);
 }
 
 .pdf-grid {
   background-image:
-    linear-gradient(to right, rgba(20, 32, 51, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 32, 51, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(to right, rgba(20, 32, 51, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 32, 51, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.legal-divider {
+  background: linear-gradient(90deg, rgba(16, 40, 69, 0.15), rgba(16, 40, 69, 0.04));
+  height: 1px;
+}
+
+.soft-chip {
+  border: 1px solid rgba(20, 32, 51, 0.08);
+  background: rgba(255, 255, 255, 0.9);
 }
