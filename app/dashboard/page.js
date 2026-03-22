@@ -11,8 +11,8 @@ const cards = [
 ];
 
 const tabs = [
-  ["overview", "개요", "핵심 분석"],
-  ["sources", "첨부자료", "문서·영상"],
+  ["overview", "개요", "사건 요약"],
+  ["sources", "첨부자료", "첨부자료 분석"],
   ["strategy", "전략", "브리핑·전략"],
   ["report", "리포트", "문서 프리뷰"],
 ];
@@ -28,6 +28,26 @@ export default function DashboardPage() {
       reportOverview: `${base.caseName}에 대한 1차 분석 결과입니다. 첨부자료 기반 구조를 바탕으로 사건 흐름과 검토 포인트를 정리했습니다.`,
     };
   }, [selectedCase]);
+
+  const topStats =
+    selectedCase === "조합분쟁"
+      ? [
+          ["사건 유형", "조합분쟁 / 다수 피해"],
+          ["현재 상태", "초기 분석 완료"],
+          ["피해 현황", "피해자 307명 / 탈퇴 90명"],
+          ["금액 규모", "총 입금액 약 222억"],
+        ]
+      : [
+          ["사건 유형", result.type],
+          ["현재 상태", result.status],
+          ["피해 현황", result.parties],
+          ["금액 규모", result.amount],
+        ];
+
+  const leadText =
+    selectedCase === "조합분쟁"
+      ? "설명의무 위반 가능성, 자금 집행 적정성, 추가 분담금 근거 검토 필요"
+      : result.lead;
 
   const renderList = (items) => (
     <ul className="space-y-2 text-sm leading-6 text-slate-700">
@@ -52,11 +72,7 @@ export default function DashboardPage() {
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="soft-chip rounded-full px-3 py-1.5 text-xs font-medium text-slate-600">분석 완료</div>
-              <select
-                value={selectedCase}
-                onChange={(e) => setSelectedCase(e.target.value)}
-                className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 outline-none"
-              >
+              <select value={selectedCase} onChange={(e) => setSelectedCase(e.target.value)} className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 outline-none">
                 {Object.keys(caseData).map((key) => (
                   <option key={key} value={key}>{key}</option>
                 ))}
@@ -65,7 +81,7 @@ export default function DashboardPage() {
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-4">
-            {[["사건 유형", result.type], ["현재 상태", result.status], ["피해 현황", result.parties], ["금액 규모", result.amount]].map(([label, value]) => (
+            {topStats.map(([label, value]) => (
               <div key={label} className="rounded-[22px] border border-slate-200 bg-slate-50 p-4">
                 <div className="text-xs font-semibold tracking-[0.14em] text-slate-500">{label}</div>
                 <div className="mt-2 text-sm font-semibold leading-6 text-slate-900">{value}</div>
@@ -74,8 +90,14 @@ export default function DashboardPage() {
           </div>
 
           <div className="mt-6 rounded-[24px] border border-slate-200 bg-slate-50 p-4">
-            <div className="text-sm font-semibold text-slate-900">요약 판단</div>
-            <div className="mt-1 text-sm leading-6 text-slate-600">{result.lead}</div>
+            <div className="flex items-center gap-2">
+              <div className="text-sm font-semibold text-slate-900">요약 판단</div>
+              <div className="tooltip-wrap">
+                <span className="hint-icon" tabIndex={0}>i</span>
+                <div className="tooltip-box">사건 전체를 빠르게 이해할 수 있도록 핵심 위험 요소만 요약합니다.</div>
+              </div>
+            </div>
+            <div className="mt-1 text-sm leading-6 text-slate-600">{leadText}</div>
           </div>
         </section>
 
@@ -88,11 +110,7 @@ export default function DashboardPage() {
                   key={key}
                   type="button"
                   onClick={() => setTab(key)}
-                  className={`rounded-2xl px-4 py-3 text-left transition ${
-                    active
-                      ? "bg-[var(--brand)] text-white shadow-[0_10px_20px_rgba(16,40,69,0.18)]"
-                      : "border border-slate-200 bg-white text-slate-700"
-                  }`}
+                  className={`rounded-2xl px-4 py-3 text-left transition ${active ? "bg-[var(--brand)] text-white shadow-[0_10px_20px_rgba(16,40,69,0.18)]" : "border border-slate-200 bg-white text-slate-700"}`}
                 >
                   <div className="text-sm font-semibold">{label}</div>
                   <div className={`mt-1 text-xs ${active ? "text-white/70" : "text-slate-500"}`}>{badge}</div>
@@ -106,8 +124,9 @@ export default function DashboardPage() {
           <section className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
             <article className="panel rounded-[30px] p-6 md:p-7">
               <div className="border-b border-slate-200 pb-5">
-                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">핵심 분석</div>
-                <h2 className="mt-3 text-2xl font-semibold text-slate-950">개요 요약</h2>
+                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">사건 개요</div>
+                <h2 className="mt-3 text-2xl font-semibold text-slate-950">초기 판단</h2>
+                <p className="microcopy mt-2">사건 전체를 빠르게 이해하는 화면입니다.</p>
               </div>
               <div className="mt-6 grid gap-4 md:grid-cols-2">
                 {cards.map(([key, title]) => (
@@ -121,8 +140,9 @@ export default function DashboardPage() {
 
             <article className="panel rounded-[30px] p-6 md:p-7">
               <div className="border-b border-slate-200 pb-5">
-                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">사건 구조 보기</div>
+                <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">사건 구조 요약</div>
                 <h2 className="mt-3 text-2xl font-semibold text-slate-950">사건 구조 요약</h2>
+                <p className="microcopy mt-2">사건 흐름과 쟁점 구조를 계층형으로 정리한 화면입니다.</p>
               </div>
               <div className="mt-6 space-y-4">
                 {result.structure.map(([title, desc]) => (
@@ -141,6 +161,7 @@ export default function DashboardPage() {
             <div className="border-b border-slate-200 pb-5">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">첨부자료 기반 추출</div>
               <h2 className="mt-3 text-2xl font-semibold text-slate-950">문서·영상 추출 결과</h2>
+              <p className="microcopy mt-2">업로드된 자료에서 추출한 핵심 내용을 확인합니다.</p>
             </div>
             <div className="mt-6 grid gap-4">
               {result.documents.map(([title, desc]) => (
@@ -159,6 +180,7 @@ export default function DashboardPage() {
               <div className="border-b border-slate-200 pb-5">
                 <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">AI 사건 브리핑</div>
                 <h2 className="mt-3 text-2xl font-semibold text-slate-950">초기 브리핑</h2>
+                <p className="microcopy mt-2">법적 대응 방향과 검토 포인트를 정리한 영역입니다.</p>
               </div>
               <div className="mt-6 text-sm leading-7 text-slate-700">
                 사건 개요와 첨부자료 흐름을 먼저 정리하고, 설명 내용과 실제 진행 경과 차이를 대조하는 방식으로 브리핑을 구성합니다.
@@ -169,9 +191,14 @@ export default function DashboardPage() {
               <div className="border-b border-slate-200 pb-5">
                 <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">AI 소송 전략 보고서</div>
                 <h2 className="mt-3 text-2xl font-semibold text-slate-950">전략 방향</h2>
+                <p className="microcopy mt-2">법적 대응 방향과 검토 포인트를 정리한 영역입니다.</p>
               </div>
               <div className="mt-6 text-sm leading-7 text-slate-700">
                 설명의무 위반, 자금 집행 위법성, 손해배상 가능성을 병행 검토하는 구조가 적절합니다. 문서별 핵심 문장을 추출한 뒤 시간축 기준으로 재구성하는 접근이 유효합니다.
+              </div>
+              <div className="mt-5 space-y-2">
+                <button type="button" className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:border-slate-400">상세 전략 보고서 보기</button>
+                <p className="microcopy">더 깊은 검토용 전략 내용을 확인합니다.</p>
               </div>
             </article>
           </section>
@@ -183,7 +210,8 @@ export default function DashboardPage() {
               <div className="border-b border-slate-200 pb-5">
                 <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">상담용 리포트 프리뷰</div>
                 <h2 className="mt-3 text-2xl font-semibold text-slate-950">AI 분석 리포트 초안</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{result.reportOverview}</p>
+                <p className="microcopy mt-2">상담용 보고서 형태로 결과를 미리 확인하는 화면입니다.</p>
+                <p className="mt-3 text-sm leading-6 text-slate-600">{result.reportOverview}</p>
               </div>
               <div className="pdf-grid mt-6 rounded-[24px] border border-slate-200 p-4 md:p-8">
                 <div className="document-paper mx-auto max-w-4xl rounded-[24px] bg-white px-6 py-8 shadow-[0_22px_50px_rgba(15,23,42,0.08)] md:px-10 md:py-10">
@@ -193,6 +221,16 @@ export default function DashboardPage() {
                     <div className="rounded-[22px] border border-slate-200 bg-slate-50 p-5"><div className="text-xs font-semibold tracking-[0.04em] text-slate-500">3. 참고 분석</div><p className="mt-3 text-sm leading-7 text-slate-700">{result.responsibility}</p></div>
                     <div className="rounded-[22px] border border-slate-200 bg-slate-50 p-5"><div className="text-xs font-semibold tracking-[0.04em] text-slate-500">4. 권장 대응</div>{renderList(result.nextSteps)}</div>
                   </div>
+                </div>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-5">
+                <div>
+                  <button type="button" className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:border-slate-400">브리핑 PDF 보기</button>
+                  <p className="microcopy mt-2">브리핑 내용을 문서 형태로 확인합니다.</p>
+                </div>
+                <div>
+                  <button type="button" className="rounded-2xl bg-slate-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-800">전문가 검토 연결</button>
+                  <p className="microcopy mt-2">전문가 검토가 필요한 경우 다음 단계로 연결합니다.</p>
                 </div>
               </div>
             </div>

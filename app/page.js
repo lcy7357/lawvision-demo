@@ -61,6 +61,7 @@ export default function Home() {
                     );
                   })}
                 </div>
+                <p className="microcopy mt-3">예시 사건을 선택하면 입력 예시를 바로 확인할 수 있습니다.</p>
               </div>
               <label className="block">
                 <span className="mb-2.5 block text-sm font-semibold text-slate-900">사건 분야 선택</span>
@@ -71,10 +72,12 @@ export default function Home() {
               <label className="block">
                 <span className="mb-2.5 block text-sm font-semibold text-slate-900">사건 내용 입력</span>
                 <textarea value={details} onChange={(e) => setDetails(e.target.value)} rows={10} className="w-full resize-none rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm leading-6 outline-none" />
+                <p className="microcopy mt-3">상황을 구체적으로 작성할수록 분석 결과가 더 정확해집니다.</p>
               </label>
               <Link href="/dashboard" className="inline-flex w-full items-center justify-center rounded-2xl bg-[var(--brand)] px-6 py-3.5 text-base font-semibold text-white shadow-[0_14px_28px_rgba(16,40,69,0.22)]">
                 대시보드 보기
               </Link>
+              <p className="microcopy -mt-2">입력한 사건을 기준으로 핵심 쟁점과 대응 방향을 정리합니다.</p>
             </div>
           </div>
 

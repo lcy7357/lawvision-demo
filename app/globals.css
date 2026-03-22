@@ -96,3 +96,53 @@ textarea {
   border: 1px solid rgba(20, 32, 51, 0.08);
   background: rgba(255, 255, 255, 0.9);
 }
+
+.microcopy {
+  color: #697689;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.hint-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(20, 32, 51, 0.14);
+  color: #5f6b7c;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: help;
+}
+
+.tooltip-wrap {
+  position: relative;
+}
+
+.tooltip-box {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  min-width: 180px;
+  max-width: 220px;
+  border: 1px solid rgba(20, 32, 51, 0.1);
+  background: rgba(255, 255, 255, 0.98);
+  color: #314056;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  z-index: 20;
+}
+
+.tooltip-wrap:hover .tooltip-box,
+.tooltip-wrap:focus-within .tooltip-box {
+  opacity: 1;
+}
